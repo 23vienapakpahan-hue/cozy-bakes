@@ -1,0 +1,313 @@
+/* Palet Pink "Cozy" */
+:root {
+    --pink-light: #FCE4EC;   /* Pastel Pink - Backgrounds */
+    --pink-medium: #F48FB1;  /* Rose Pink - Buttons/Accents */
+    --pink-dark: #C2185B;    /* Hot Pink - Logo/Important Text */
+    --pink-accent: #FFC0CB;  /* Light Pink - Borders/Hover */
+    --text-color: #333;
+    --white: #FFFFFF;
+}
+
+/* Reset dan Tipografi Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--pink-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header dan Navigasi */
+header {
+    background-color: var(--white);
+    color: var(--pink-dark);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+nav a {
+    color: var(--pink-medium);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--pink-dark);
+}
+
+/* Tombol */
+.primary-btn, .secondary-btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin: 5px;
+}
+
+.primary-btn {
+    background-color: var(--pink-medium);
+    color: var(--white);
+    box-shadow: 0 4px 6px rgba(194, 24, 91, 0.3);
+}
+
+.primary-btn:hover:not(:disabled) {
+    background-color: var(--pink-dark);
+    transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+    background-color: #e0e0e0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.secondary-btn {
+    background-color: var(--pink-accent);
+    color: var(--pink-dark);
+    border: 2px solid var(--pink-medium);
+}
+
+.secondary-btn:hover {
+    background-color: var(--pink-medium);
+    color: var(--white);
+}
+
+/* Main Content dan Bagian */
+main {
+    flex: 1;
+    padding: 20px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+section {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+}
+
+.hero {
+    text-align: center;
+    background: linear-gradient(135deg, var(--white), var(--pink-accent));
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    color: var(--pink-dark);
+    margin-bottom: 10px;
+}
+
+/* Grid Bahan (Interaktif & Unik) */
+.ingredients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.ingredient-item {
+    background-color: var(--pink-light);
+    border: 2px solid var(--pink-accent);
+    padding: 15px 10px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ingredient-item.selected {
+    background-color: var(--pink-medium);
+    color: var(--white);
+    border-color: var(--pink-dark);
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(194, 24, 91, 0.4);
+}
+
+.ingredient-item:hover {
+    border-color: var(--pink-dark);
+}
+
+/* Grid Resep */
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.recipe-card {
+    background-color: var(--pink-light);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s;
+    /* Tambahkan tinggi minimum agar tidak terlalu pendek tanpa gambar */
+    min-height: 150px; 
+}
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Hapus styling untuk gambar resep karena tidak digunakan */
+/* .recipe-card img { ... } */
+
+.recipe-card-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.recipe-card-content h4 {
+    color: var(--pink-dark);
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+.recipe-card-content p {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+/* Modal (Detail Resep) */
+.modal {
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* Overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    color: var(--pink-dark);
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.close-btn:hover {
+    transform: scale(1.1);
+}
+
+#modal-recipe-title {
+    color: var(--pink-dark);
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+/* Hapus styling untuk gambar resep di modal */
+/* .recipe-image { ... } */
+
+.recipe-details-content h4 {
+    color: var(--pink-medium);
+    border-bottom: 2px solid var(--pink-accent);
+    padding-bottom: 5px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.recipe-details-content ul, .recipe-details-content ol {
+    margin-left: 25px;
+    padding-left: 0;
+}
+
+.recipe-details-content li {
+    margin-bottom: 8px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--pink-medium);
+    color: var(--white);
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+/* Utilitas */
+.hidden {
+    display: none !important;
+}
+
+/* Responsivitas */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav {
+        margin-top: 10px;
+    }
+    nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    section {
+        padding: 25px;
+    }
+    .ingredients-grid {
+        grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    }
+    .recipe-card {
+        max-width: 100%;
+    }
+    .modal-content {
+        padding: 20px;
+    }
+}

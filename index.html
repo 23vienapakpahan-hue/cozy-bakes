@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cozy Bakes 🌸</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">Your Cozy Bakes 🍪</div>
+        <nav>
+            <a href="#home">Beranda</a>
+            <a href="#about">Tentang</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <h1>Temukan Resep Baking Sempurnamu!</h1>
+            <p>Pilih bahan yang ada, biarkan kami temukan resep *cozy* untukmu. ✨</p>
+            <button id="showIngredientsBtn" class="primary-btn">💖 Pilih Bahan 💖</button>
+        </section>
+
+        <section id="ingredient-selection" class="hidden">
+            <h2>Pilih Bahan-Bahanmu (Minimal 1)</h2>
+            <div id="ingredients-list" class="ingredients-grid">
+                </div>
+            <button id="findRecipesBtn" class="primary-btn" disabled>Cari Resep Lezat!</button>
+            <button id="resetSelectionBtn" class="secondary-btn">Ulangi Pilihan</button>
+        </section>
+
+        <section id="recipe-results" class="hidden">
+            <h2>Resep Untukmu 🎀</h2>
+            <div id="recipes-container" class="recipes-grid">
+                </div>
+            <button id="backToIngredientsBtn" class="secondary-btn">Kembali ke Pilihan Bahan</button>
+        </section>
+
+        <div id="recipe-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3 id="modal-recipe-title"></h3>
+                <div class="recipe-details-content">
+                    <h4>Bahan yang Diperlukan:</h4>
+                    <ul id="modal-recipe-ingredients"></ul>
+                    <h4>Cara Membuat:</h4>
+                    <ol id="modal-recipe-instructions"></ol>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Your Cozy Bakes | Made with Love and Sprinkles</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
